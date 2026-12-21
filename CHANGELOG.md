@@ -1,3 +1,7 @@
+## [Unreleased]
+
+- **Breaking:** gslide no longer adds `String#snake_case`, `String#lower_camel_case` or `Object#convert_keys`; code that relied on them after requiring gslide must define its own. The helpers now live in `Gslide::KeyTransform`
+
 ## [0.2.0] - 2026-11-14
 
 - Add `Gslide::Presentation.generate_object_id` and `Gslide::Presentation::OBJECT_ID_PATTERN`, for IDs of new pages and page elements

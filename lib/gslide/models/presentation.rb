@@ -51,7 +51,7 @@ module Gslide
         uri = URI(GOOGLE_SLIDES + "/#{@id}")
 
         response_body = get_request(uri, auth_token: @auth.token)
-        response_body.convert_keys {|k| k.snake_case.to_sym }
+        KeyTransform.convert_keys(response_body) { |k| KeyTransform.snake_case(k).to_sym }
       end
 
       def link_url
@@ -65,7 +65,7 @@ module Gslide
         retries ||= 0
 
         uri = URI(GOOGLE_SLIDES + "/#{@id}:batchUpdate")
-        request_body = options.convert_keys { |k| k.to_s.lower_camel_case }.to_json
+        request_body = KeyTransform.convert_keys(options) { |k| KeyTransform.lower_camel_case(k.to_s) }.to_json
 
         response_body = post_request(uri, auth_token: @auth.token, body: request_body)
         response_body["presentationId"] == @id

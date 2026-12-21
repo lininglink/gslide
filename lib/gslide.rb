@@ -1,7 +1,7 @@
 # frozen_string_literal: true
 
 require_relative "gslide/version"
-require_relative "string"
+require_relative "gslide/key_transform"
 
 require "gslide/models/models"
 

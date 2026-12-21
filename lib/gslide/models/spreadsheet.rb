@@ -18,7 +18,7 @@ module Gslide
         uri = URI(GOOGLE_SHEETS + "/#{@id}")
 
         response_body = get_request(uri, auth_token: @auth.token)
-        response_body.convert_keys {|k| k.snake_case.to_sym }
+        KeyTransform.convert_keys(response_body) { |k| KeyTransform.snake_case(k).to_sym }
       end
 
       def link_url
@@ -30,7 +30,7 @@ module Gslide
       # @see https://developers.google.com/workspace/sheets/api/reference/rest/v4/spreadsheets/batchUpdate
       def batch_update(options = {})
         uri = URI(GOOGLE_SHEETS + "/#{@id}:batchUpdate")
-        request_body = options.convert_keys { |k| k.to_s.lower_camel_case }.to_json
+        request_body = KeyTransform.convert_keys(options) { |k| KeyTransform.lower_camel_case(k.to_s) }.to_json
 
         response_body = post_request(uri, auth_token: @auth.token, body: request_body)
         response_body["spreadsheetId"] == @id
@@ -45,7 +45,7 @@ module Gslide
       # @see https://developers.google.com/workspace/sheets/api/reference/rest/v4/spreadsheets.values/append
       def values_append(notation, options = {})
         uri = url_escape_uri(GOOGLE_SHEETS + "/#{@id}/values/'#{notation}':append?valueInputOption=USER_ENTERED")
-        request_body = options.convert_keys { |k| k.to_s.lower_camel_case }.to_json
+        request_body = KeyTransform.convert_keys(options) { |k| KeyTransform.lower_camel_case(k.to_s) }.to_json
 
         response_body = post_request(uri, auth_token: @auth.token, body: request_body)
         response_body
@@ -67,7 +67,7 @@ module Gslide
       end
 
       def create(options = {})
-        request_body = options.convert_keys { |k| k.to_s.lower_camel_case }.to_json
+        request_body = KeyTransform.convert_keys(options) { |k| KeyTransform.lower_camel_case(k.to_s) }.to_json
 
         uri = URI(GOOGLE_SHEETS)
         response_body = post_request(uri, auth_token: @auth.token, body: request_body)
