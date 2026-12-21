@@ -1,4 +1,4 @@
-## [Unreleased]
+## [0.3.0] - 2026-12-21
 
 - **Breaking:** gslide no longer adds `String#snake_case`, `String#lower_camel_case` or `Object#convert_keys`; code that relied on them after requiring gslide must define its own. The helpers now live in `Gslide::KeyTransform`
 
